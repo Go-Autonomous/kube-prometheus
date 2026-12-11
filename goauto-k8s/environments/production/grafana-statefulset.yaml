@@ -67,7 +67,7 @@ spec:
             memory: 256Mi
       containers:
       - env: []
-        image: grafana/grafana:13.4.0-ubuntu
+        image: grafana/grafana:13.4.0-distroless
         name: grafana
         ports:
         - containerPort: 3000
