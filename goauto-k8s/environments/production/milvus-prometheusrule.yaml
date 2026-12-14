@@ -121,14 +121,14 @@ spec:
         description: p95 query latency {{ $value | humanize }}ms (threshold 1500ms, min 5 req)
 
     - alert: MilvusSlowQueriesDetected
-      expr: sum(increase(milvus_proxy_slow_query_count[5m])) > 0
+      expr: sum(increase(milvus_proxy_slow_query_count[5m])) > 10
       for: 5m
       labels:
         severity: warning
         alertgroup: milvus
       annotations:
         summary: Milvus slow queries detected
-        description: "{{ $value | humanize }} slow queries in last 5m"
+        description: "{{ $value | humanize }} slow queries in last 5m (threshold 10)"
 
   - name: milvus-etcd
     rules:
